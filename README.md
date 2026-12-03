@@ -1,8 +1,8 @@
-# Project Handoff: Google Drive Activity Explorer
+# Project Handoff: Google Drive Activity Dashboard
 
 ## 1. What I'm building
 
-I'm building a local Google Drive Activity Explorer for Windows. It's a Python/FastAPI web dashboard that connects to my Google account through Google's OAuth flow and displays activity in Google Drive.
+I'm building a local Google Drive Activity Dashboard for Windows. It's a Python/FastAPI web dashboard that connects to my Google account through Google's OAuth flow and displays activity in Google Drive.
 
 The app runs locally at:
 
@@ -10,7 +10,7 @@ The app runs locally at:
 
 The project folder is:
 
-`drive-activity-explorer`
+`drive-activity-Dashboard`
 
 The goal is to make it a polished, detailed personal activity dashboard for Google Drive, with historical activity, analytics, file histories, calendars, heatmaps, and search.
 
@@ -23,7 +23,7 @@ The app initially had a Google OAuth `403 access_denied` error because my accoun
 To start it on Windows PowerShell:
 
 ```powershell
-cd "$HOME\Downloads\drive-activity-explorer"
+cd "$HOME\Downloads\drive-activity-Dashboard"
 python server.py
 ```
 
@@ -264,7 +264,7 @@ Please start by inspecting the uploaded project files and then implement the upg
 
 ---
 
-# Google Drive Activity Explorer
+# Google Drive Activity Dashboard
 
 A local-only dashboard for importing the Google Drive Activity API history available to your account and then polling the Drive Changes API for new file changes.
 
@@ -316,7 +316,7 @@ Official references:
 ### Windows PowerShell
 
 ```powershell
-cd drive-activity-explorer
+cd drive-activity-Dashboard
 py -3 -m venv .venv
 .venv\Scripts\Activate.ps1
 python -m pip install --upgrade pip
@@ -327,7 +327,7 @@ python server.py
 ### macOS / Linux
 
 ```bash
-cd drive-activity-explorer
+cd drive-activity-Dashboard
 python3 -m venv .venv
 source .venv/bin/activate
 python -m pip install --upgrade pip
