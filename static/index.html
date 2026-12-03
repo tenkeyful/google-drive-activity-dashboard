@@ -1,0 +1,95 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Drive Scope — Activity Explorer</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=DM+Sans:wght@400;500;600;700&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/static/style.css">
+  <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.7/dist/chart.umd.min.js"></script>
+</head>
+<body>
+  <div class="shell">
+    <aside class="sidebar">
+      <div class="brand"><div class="brand-mark">D</div><div><b>DRIVE SCOPE</b><small>ACTIVITY EXPLORER</small></div></div>
+      <div class="side-label">WORKSPACE</div>
+      <a class="nav active" href="#overview">▦ <span>Overview</span></a>
+      <a class="nav" href="#timeline">≋ <span>Activity timeline</span></a>
+      <a class="nav" href="#patterns">▥ <span>Activity patterns</span></a>
+      <a class="nav" href="#calendar">▦ <span>Calendar</span></a>
+      <div class="side-bottom">
+        <div class="connection"><span class="dot" id="sideDot"></span><span id="sideConnection">Not connected</span></div>
+        <small>LOCAL-FIRST · READ ONLY</small>
+      </div>
+    </aside>
+
+    <main class="main">
+      <header class="topbar">
+        <div><div class="eyebrow">PERSONAL GOOGLE DRIVE</div><h1>Your Drive, in perspective.</h1></div>
+        <div class="top-actions">
+          <button class="btn ghost" id="exportBtn">↓ Export CSV</button>
+          <button class="btn primary" id="connectBtn">Connect Google Drive</button>
+        </div>
+      </header>
+
+      <section class="statusbar" id="statusbar">
+        <span class="status-pulse" id="statusPulse"></span>
+        <div class="status-copy"><b id="statusTitle">Not connected</b><span id="statusMessage">Connect your Google account to import Drive activity.</span></div>
+        <button class="btn small" id="startBtn">Import history & start tracking</button>
+      </section>
+
+      <section id="overview" class="section">
+        <div class="section-head"><div><div class="eyebrow">AT A GLANCE</div><h2>Activity overview</h2></div><span class="muted mono" id="latestStamp">NO DATA YET</span></div>
+        <div class="metrics">
+          <article class="metric"><span>Total activity events</span><strong id="totalMetric">—</strong><small>All imported sources</small></article>
+          <article class="metric"><span>Files represented</span><strong id="filesMetric">—</strong><small>Distinct file IDs in events</small></article>
+          <article class="metric"><span>Historical events</span><strong id="historyMetric">—</strong><small>Drive Activity API</small></article>
+          <article class="metric"><span>Change detections</span><strong id="changesMetric">—</strong><small>Drive Changes API</small></article>
+        </div>
+      </section>
+
+      <section id="patterns" class="section two-col">
+        <article class="panel chart-panel">
+          <div class="panel-head"><div><div class="eyebrow">VOLUME</div><h3>Activity over time</h3></div><span class="chip">DAILY</span></div>
+          <div class="chart-wrap"><canvas id="dailyChart"></canvas></div>
+        </article>
+        <article class="panel">
+          <div class="panel-head"><div><div class="eyebrow">COMPOSITION</div><h3>Action breakdown</h3></div></div>
+          <div class="chart-wrap doughnut-wrap"><canvas id="actionChart"></canvas></div>
+          <div id="actionLegend" class="legend"></div>
+        </article>
+      </section>
+
+      <section class="section panel">
+        <div class="panel-head heatmap-head"><div><div class="eyebrow">CONSISTENCY</div><h3>Activity heatmap</h3><p class="muted">Select a day to inspect its events</p></div><div class="year-controls"><button class="icon-btn" id="prevYear" aria-label="Previous year">←</button><select id="heatmapYear" aria-label="Heatmap year"></select><button class="icon-btn" id="nextYear" aria-label="Next year">→</button></div></div>
+        <div class="heatmap-shell"><div class="weekday-labels"><span>Mon</span><span>Wed</span><span>Fri</span></div><div id="heatmap" class="heatmap"></div></div>
+        <div class="heat-legend"><span>Less</span><i class="h0"></i><i class="h1"></i><i class="h2"></i><i class="h3"></i><i class="h4"></i><span>More</span></div>
+        <div id="heatmapDetails" class="heatmap-details"><div class="details-placeholder">Choose a day in the heatmap to see its activity.</div></div>
+      </section>
+
+      <section id="calendar" class="section panel">
+        <div class="panel-head"><div><div class="eyebrow">DATE EXPLORER</div><h3>Monthly activity</h3></div><div class="calendar-controls"><button class="icon-btn" id="prevMonth">←</button><b id="monthLabel"></b><button class="icon-btn" id="nextMonth">→</button></div></div>
+        <div class="calendar-grid" id="calendarGrid"></div>
+      </section>
+
+      <section id="timeline" class="section panel">
+        <div class="panel-head timeline-head"><div><div class="eyebrow">EVENT LOG</div><h3>Activity timeline</h3><p class="muted" id="resultCount">No events loaded</p></div></div>
+        <div class="filters">
+          <input id="searchInput" type="search" placeholder="Search files, actors, actions…">
+          <select id="actionFilter"><option>All actions</option></select>
+          <input id="startDate" type="date" aria-label="Start date">
+          <input id="endDate" type="date" aria-label="End date">
+          <button class="btn small" id="filterBtn">Apply filters</button>
+        </div>
+        <div class="table-wrap"><table><thead><tr><th>ACTIVITY</th><th>FILE / ITEM</th><th>ACTOR</th><th>WHEN</th><th>SOURCE</th></tr></thead><tbody id="eventRows"><tr><td colspan="5" class="empty">Connect Drive and import activity to populate the timeline.</td></tr></tbody></table></div>
+        <div class="pagination"><button class="btn small ghost" id="loadMore">Load more</button></div>
+      </section>
+      <footer>DRIVE SCOPE <span>Data stays on this device · Google APIs are read-only</span></footer>
+    </main>
+  </div>
+  <div class="toast" id="toast"></div>
+  <script src="/static/app.js"></script>
+</body>
+</html>
