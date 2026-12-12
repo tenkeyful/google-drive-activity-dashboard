@@ -5,3 +5,8 @@ credentials.json
 token.json
 data/
 *.db
+
+
+.pytest_cache/
+.coverage
+
