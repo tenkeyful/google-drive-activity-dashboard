@@ -1,9 +1,8 @@
+ts sucks to read, ill rewrite this with my own hands in the future
+
 # Google Drive Activity Dashboard
 
 A local-only dashboard for importing the Google Drive Activity API history available to your account and then polling the Drive Changes API for new file changes.
-
-![demo1](demo/demo1.png)
-![demo2](demo/demo2.png)
 
 **Read-only:** the app requests `drive.activity.readonly` and `drive.metadata.readonly`. It does not edit, move, share, or delete Drive files. Data and OAuth tokens are stored locally in `./data/`.
 
